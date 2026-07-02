@@ -93,6 +93,18 @@ button:hover{
 	border-radius:5px;
 }
 
+.back{
+	text-decoration:none;
+	background:#0d6efd;
+	color:white;
+	padding:10px 25px;
+	border-radius:5px;
+}
+
+.back:hover{
+	background:#0b5ed7;
+}
+
 .logout:hover{
 	background:darkred;
 }
@@ -171,6 +183,10 @@ button:hover{
 <h3 class="msg">${msg}</h3>
 
 <div class="buttons">
+
+	<a href="admin-dashboard" class="back">
+		Back
+	</a>
 
 	<a href="logout" class="logout">
 		Logout

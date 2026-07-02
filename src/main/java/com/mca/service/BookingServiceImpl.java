@@ -38,6 +38,14 @@ public class BookingServiceImpl implements BookingService {
             return null;
         }
 
+        // Check if already booked
+        Booking existingBooking =
+                bookingRepository.findByUser_IdAndEvent_Id(userId, eventId);
+
+        if (existingBooking != null) {
+            return null;   // Already booked
+        }
+
         Booking booking = new Booking();
 
         booking.setUser(user);

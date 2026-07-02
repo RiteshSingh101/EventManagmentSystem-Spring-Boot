@@ -26,7 +26,14 @@ public class UserController {
     @PostMapping("/register")
     public String register(User user, Model model) {
 
-        userService.register(user);
+        User savedUser = userService.register(user);
+
+        if (savedUser == null) {
+
+            model.addAttribute("msg", "Email already exists");
+
+            return "register";
+        }
 
         model.addAttribute("msg", "Registration Successful");
 

@@ -15,6 +15,10 @@ public class UserServiceImpl implements UserService {
     @Override
     public User register(User user) {
 
+        if (userRepository.existsByEmail(user.getEmail())) {
+            return null;
+        }
+
         return userRepository.save(user);
     }
 

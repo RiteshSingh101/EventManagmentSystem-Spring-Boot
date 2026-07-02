@@ -1,6 +1,7 @@
 package com.mca.controller;
 
 import java.util.List;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -21,20 +22,20 @@ public class BookingController {
     @PostMapping("/book")
     public String bookEvent(@RequestParam Integer userId,
                             @RequestParam Integer eventId,
-                            Model model) {
+                            RedirectAttributes redirectAttributes) {
 
         Booking booking = bookingService.bookEvent(userId, eventId);
 
         if (booking == null) {
-            model.addAttribute("msg", "Booking Failed");
+            redirectAttributes.addFlashAttribute("msg",
+                    "You have already booked this event.");
         } else {
-        	//display mesage
-            model.addAttribute("msg", "Event Booked Successfully");
+            redirectAttributes.addFlashAttribute("msg",
+                    "Event booked successfully.");
         }
 
-        return "user-dashboard";
+        return "redirect:/events";
     }
-
     // Admin views users registered for an event
     @GetMapping("/registeredUsers")
     public String registeredUsers(@RequestParam Integer eventId,
